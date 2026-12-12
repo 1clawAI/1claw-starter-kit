@@ -1,0 +1,14 @@
+# Test file for 1Claw Scan pull request checks. Not meant to merge.
+name: scan-check-test
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: who to greet
+        required: true
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "Hello ${{ github.event.inputs.name }}"
